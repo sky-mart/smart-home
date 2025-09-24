@@ -5,3 +5,9 @@ services:
     image: grafana-sh
     network_mode: host
     restart: on-failure
+
+  mosquitto:
+    container_name: "sh_mosquitto"
+    image: eclipse-mosquitto
+    network_mode: host
+    restart: on-failure
