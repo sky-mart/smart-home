@@ -11,3 +11,16 @@ services:
     image: eclipse-mosquitto
     network_mode: host
     restart: on-failure
+
+  zigbee2mqtt:
+    container_name: "sh_zigbee2mqtt"
+    image: ghcr.io/koenkk/zigbee2mqtt
+    network_mode: host
+    devices:
+      - /dev/serial/by-id/usb-ITead_Sonoff_Zigbee_3.0_USB_Dongle_Plus_4ee4cb2eaa9ded11abe6daa5a7669f5d-if00-port0:/dev/ttyACM0
+    volumes:
+      - /run/udev:/run/udev:ro
+      - ./zigbee2mqtt/data:/app/data
+    environment:
+      TZ: Europe/Berlin
+    restart: on-failure
