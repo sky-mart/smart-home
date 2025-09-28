@@ -24,3 +24,5 @@ services:
     environment:
       TZ: Europe/Berlin
     restart: on-failure
+    depends_on:
+      - mosquitto

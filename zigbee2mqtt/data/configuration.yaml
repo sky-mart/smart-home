@@ -1,0 +1,49 @@
+version: 4
+mqtt:
+  base_topic: zigbee2mqtt
+  server: mqtt://localhost:1883
+serial:
+  port: /dev/ttyACM0
+  adapter: zstack
+  baudrate: 115200
+  rtscts: false
+advanced:
+  log_level: info
+  channel: 11
+  network_key:
+    - 234
+    - 186
+    - 146
+    - 25
+    - 93
+    - 191
+    - 173
+    - 212
+    - 180
+    - 200
+    - 54
+    - 15
+    - 201
+    - 37
+    - 145
+    - 156
+  pan_id: 45537
+  ext_pan_id:
+    - 60
+    - 160
+    - 182
+    - 234
+    - 57
+    - 35
+    - 186
+    - 194
+frontend:
+  enabled: true
+  port: 8080
+homeassistant:
+  enabled: false
+devices:
+  '0x003c84fffed378c5':
+    friendly_name: bedroom
+  '0x00124b002a569dec':
+    friendly_name: living_room
